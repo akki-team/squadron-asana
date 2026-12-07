@@ -6,7 +6,7 @@
   "name": { "en": "Asana", "fr": "Asana" },
   "description": {
     "en": "The tasks of your Asana projects next to your agents, and your Asana inbox: read a task, send it to an agent or turn it into an instruction",
-    "fr": "Les tâches de vos projets Asana à côté de vos agents, et votre boîte de réception Asana : lire une tâche, l’envoyer à un agent ou en faire une consigne"
+    "fr": "Les tâches de vos projets Asana à côté de vos agents, et votre boîte de réception Asana : lire une tâche, l’envoyer à un agent ou en faire une consigne"
   },
   "logo": "logo.svg",
   "wasm": "target/wasm32-wasip2/release/asana.wasm",
