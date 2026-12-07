@@ -1,0 +1,192 @@
+{
+  "id": "asana",
+  "version": "0.1.0",
+  "api": 1,
+  "squadron": ">=0.81.0",
+  "name": { "en": "Asana", "fr": "Asana" },
+  "description": {
+    "en": "The tasks of your Asana projects next to your agents, and your Asana inbox: read a task, send it to an agent or turn it into an instruction",
+    "fr": "Les tâches de vos projets Asana à côté de vos agents, et votre boîte de réception Asana : lire une tâche, l’envoyer à un agent ou en faire une consigne"
+  },
+  "logo": "logo.svg",
+  "wasm": "target/wasm32-wasip2/release/asana.wasm",
+  "permissions": {
+    "exec": ["claude", "git"],
+    "network": ["app.asana.com", "asana-user-private-us-east-1.s3.amazonaws.com", "asanausercontent.com"],
+    "agents": ["read", "activity", "show"]
+  },
+  "contributes": {
+    "accounts": {
+      "label": { "en": "Asana accounts", "fr": "Comptes Asana" },
+      "check": true,
+      "fields": [
+        {
+          "id": "email",
+          "label": { "en": "Email of the Asana account", "fr": "E-mail du compte Asana" },
+          "hint": { "en": "The account the token belongs to", "fr": "Le compte auquel appartient le jeton" }
+        },
+        {
+          "id": "token",
+          "label": { "en": "Personal access token", "fr": "Jeton d’accès personnel" },
+          "kind": "secret",
+          "hint": {
+            "en": "Asana › My settings › Apps › Developer console › Personal access tokens",
+            "fr": "Asana › Mes paramètres › Applications › Console développeur › Jetons d’accès personnels"
+          },
+          "url": "https://app.asana.com/0/my-apps"
+        }
+      ]
+    },
+    "panels": [
+      { "id": "main", "title": { "en": "Asana", "fr": "Asana" }, "page": "panel/index.html" },
+      { "id": "inbox", "title": { "en": "Asana", "fr": "Asana" }, "page": "panel/inbox.html" }
+    ],
+    "items": [
+      {
+        "slot": "agent.tools",
+        "id": "tasks",
+        "label": { "en": "Asana", "fr": "Asana" },
+        "hint": { "en": "The tasks of this project in Asana", "fr": "Les tâches de ce projet dans Asana" },
+        "icon": "logo",
+        "action": { "panel.open": "main" }
+      },
+      {
+        "slot": "header.pages",
+        "id": "inbox",
+        "label": { "en": "Asana", "fr": "Asana" },
+        "hint": { "en": "Your Asana inbox", "fr": "Votre boîte de réception Asana" },
+        "icon": "logo",
+        "action": { "panel.open": "inbox" }
+      }
+    ],
+    "tools": [
+      {
+        "name": "task",
+        "description": "Reads an Asana task: fields, custom fields, description, subtasks, dependencies, attachments and comments, as markdown.",
+        "input": {
+          "type": "object",
+          "properties": {
+            "task": { "type": "string", "description": "The task: its Asana URL, its id (a long number like 1209876543210), or its custom ID like WEB-41." }
+          },
+          "required": ["task"]
+        }
+      },
+      {
+        "name": "attachment",
+        "description": "Downloads an attachment of an Asana task (screenshot, PDF, file) and gives its local path. Images and PDFs come attached to the result. The ids are in the Attachments list of the task tool.",
+        "input": {
+          "type": "object",
+          "properties": {
+            "task": { "type": "string", "description": "The task: its Asana URL, its id or its custom ID." },
+            "id": { "type": "string", "description": "The attachment id, from the task tool." }
+          },
+          "required": ["task", "id"]
+        }
+      },
+      {
+        "name": "tasks",
+        "description": "Lists the open tasks of the Asana projects linked to this Squadron project, and those completed in the last 7 days, by section, with their assignee and due date."
+      },
+      {
+        "name": "search",
+        "description": "Searches Asana tasks by text in every workspace of the linked accounts, up to 100 tasks per workspace. Uses Asana's advanced search on paid workspaces, its quick search otherwise.",
+        "input": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string", "description": "Words of the task name or description." },
+            "mine": { "type": "boolean", "description": "Only the tasks assigned to the account's user." },
+            "completed": { "type": "boolean", "description": "true for completed tasks only, false for open tasks only; both when left out." }
+          },
+          "required": ["query"]
+        }
+      }
+    ],
+    "settings": {
+      "options": [
+        {
+          "id": "assigned",
+          "label": { "en": "Assigned to me", "fr": "Assigné à moi" },
+          "hint": { "en": "A task someone assigns to you", "fr": "Une tâche que quelqu’un vous assigne" },
+          "kind": "toggle",
+          "default": true
+        },
+        {
+          "id": "comments",
+          "label": { "en": "Comments", "fr": "Commentaires" },
+          "hint": { "en": "On the tasks you follow", "fr": "Sur les tâches que vous suivez" },
+          "kind": "toggle",
+          "default": true
+        },
+        {
+          "id": "mentions",
+          "label": { "en": "Mentions", "fr": "Mentions" },
+          "hint": { "en": "Someone mentions you in a comment", "fr": "Quelqu’un vous mentionne dans un commentaire" },
+          "kind": "toggle",
+          "default": true
+        },
+        {
+          "id": "status",
+          "label": { "en": "Completed and moved", "fr": "Terminées et déplacées" },
+          "hint": { "en": "A task you follow is completed or changes section", "fr": "Une tâche que vous suivez est terminée ou change de section" },
+          "kind": "toggle",
+          "default": true
+        },
+        {
+          "id": "due",
+          "label": { "en": "Due dates", "fr": "Échéances" },
+          "hint": { "en": "A due date changes, or a task is due soon or overdue", "fr": "Une échéance change, ou une tâche arrive à échéance ou est en retard" },
+          "kind": "toggle",
+          "default": false
+        },
+        {
+          "id": "other",
+          "label": { "en": "Everything else", "fr": "Tout le reste" },
+          "hint": { "en": "Likes, followers, approvals and the other notifications of your Asana inbox", "fr": "Mentions J’aime, abonnés, validations et les autres notifications de votre boîte Asana" },
+          "kind": "toggle",
+          "default": false
+        },
+        {
+          "id": "overview",
+          "label": { "en": "Show in the Overview", "fr": "Afficher dans la vue d’ensemble" },
+          "hint": {
+            "en": "A row at the top of the Overview, and a count on its tab and on the project’s tab",
+            "fr": "Une ligne en haut de la vue d’ensemble, et un compteur sur son onglet et sur celui du projet"
+          },
+          "kind": "toggle",
+          "default": true
+        },
+        {
+          "id": "notify",
+          "label": { "en": "System notification", "fr": "Notification système" },
+          "hint": { "en": "For mentions and assignments", "fr": "Pour les mentions et les assignations" },
+          "kind": "toggle",
+          "default": true
+        },
+        {
+          "id": "goal",
+          "label": { "en": "Done when by Haiku", "fr": "Critère de fin par Haiku" },
+          "hint": {
+            "en": "Haiku also writes how to check the work is finished, in the New agent window and in Turn into an instruction",
+            "fr": "Haiku écrit aussi comment vérifier que le travail est fini, dans la fenêtre Nouvel agent et dans En faire une consigne"
+          },
+          "kind": "toggle",
+          "default": true
+        },
+        {
+          "id": "every",
+          "label": { "en": "Check Asana every", "fr": "Consulter Asana toutes les" },
+          "kind": "select",
+          "default": "2",
+          "choices": [
+            { "value": "1", "label": { "en": "1 minute", "fr": "1 minute" } },
+            { "value": "2", "label": { "en": "2 minutes", "fr": "2 minutes" } },
+            { "value": "5", "label": { "en": "5 minutes", "fr": "5 minutes" } },
+            { "value": "15", "label": { "en": "15 minutes", "fr": "15 minutes" } }
+          ]
+        }
+      ],
+      "page": "settings/index.html",
+      "title": { "en": "Projects and accounts", "fr": "Projets et comptes" }
+    }
+  }
+}
