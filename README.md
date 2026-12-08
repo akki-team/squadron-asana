@@ -24,12 +24,15 @@ Squadron reads your Asana inbox every 2 minutes, in every workspace of every acc
 - read and unread live in Squadron only: Squadron starts from what is unread in Asana, and marking a notification read here leaves it unread in Asana;
 - opening a notification shows its task and marks the notifications of that task read: they stay in the list until you leave the page or close the panel;
 - on the page, **New agent** starts an agent on the task in its Squadron project, and ▾ sends it to one of that project's open agents; a task whose Asana project no Squadron project follows cannot be sent from there;
-- with **Show in the Overview**, the unread count gets a row at the top of the Overview and counts on its tab, and on the project's tab when they all belong to one project; without it, only the Extensions menu counts them;
+- the unread count gets a row at the top of the Overview and counts on its tab, and on the project's tab when they all belong to one project;
+- the Asana button of a project counts the unread notifications of its tasks;
 - a system notification tells you about mentions and assignments, one by one or grouped from three.
+
+Settings › Extensions › Asana › **Where it shows** switches each of these places for the whole extension.
 
 A project that does not use Asana can drop the button: **Hide Asana for this project** at the bottom of the panel's Asana projects page (⚙), or on its welcome screen.
 
-In Settings › Extensions › Asana, the options choose what to follow, the Overview, the notification and how often to check. Under them, each linked Squadron project can override any option, each account can be left out, and **Asana hidden in** lists the projects without the button, each with **Show**.
+In Settings › Extensions › Asana, the options choose what to follow and how often to check. Under them, each linked Squadron project can override any option, and leave itself out of the Overview or of system notifications, each account can be left out, and **Asana hidden in** lists the projects without the button, each with **Show**.
 
 Agents get four tools:
 

@@ -277,6 +277,9 @@ mod tests {
         assert!(!resolve(&options, &overrides, Some("/web"), "assigned"));
         assert!(resolve(&options, &overrides, Some("/pay"), "assigned"));
         assert!(!resolve(&options, &overrides, None, "due"));
+        overrides.insert("/web".into(), BTreeMap::from([("overview".to_string(), false)]));
+        assert!(!resolve(&Value::Null, &overrides, Some("/web"), "overview"));
+        assert!(resolve(&Value::Null, &overrides, Some("/pay"), "overview"));
     }
 
     #[test]
