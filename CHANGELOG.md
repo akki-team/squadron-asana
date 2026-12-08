@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 · 2026-12-08
+
+- The Asana button shows only in the projects linked to an Asana project, new projects included, with nothing to hide by hand
+- The Hide Asana buttons left the panel: remove a project's last Asana project to take its button away
+
 ## 0.2.0 · 2026-12-08
 
 - The Overview and system notifications are now switched for the whole extension in Settings › Extensions › Asana › Where it shows

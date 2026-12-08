@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 0.3.0 · 2026-12-08
+
+- Le bouton Asana n’apparaît que dans les projets liés à un projet Asana, nouveaux projets compris, sans rien masquer à la main
+- Les boutons Masquer Asana quittent le panneau : retirez le dernier projet Asana d’un projet pour enlever son bouton
+
 ## 0.2.0 · 2026-12-08
 
 - La vue d’ensemble et les notifications système se règlent désormais pour toute l’extension dans Paramètres › Extensions › Asana › « Où elle s’affiche »
