@@ -179,15 +179,15 @@ pub fn poll() -> Vec<String> {
         }
     }
     keep(&list);
-    notify(&fresh, &opts, &ov);
+    notify(&fresh, &ov);
     errors
 }
 
-fn notify(fresh: &[Event], opts: &Value, ov: &Overrides) {
+fn notify(fresh: &[Event], ov: &Overrides) {
     let loud: Vec<&Event> = fresh
         .iter()
         .filter(|e| e.unread && matches!(e.kind.as_str(), "mention" | "assigned"))
-        .filter(|e| events::resolve(opts, ov, folder_of(&e.projects).as_deref(), "notify"))
+        .filter(|e| events::resolve(&Value::Null, ov, folder_of(&e.projects).as_deref(), "notify"))
         .collect();
     if loud.len() >= 3 {
         host::notify("Asana", &format!("{} new for you: {}", loud.len(), events::tally(&loud)));
@@ -224,14 +224,14 @@ fn waited(result: Result<(), String>) {
 }
 
 pub fn publish() {
-    let (opts, ov) = (options(), overrides());
+    let ov = overrides();
     let list = saved();
-    let unread: Vec<&Event> = list.iter().filter(|e| e.unread).collect();
-    let shown: Vec<(&Event, Option<String>)> = unread
-        .iter()
-        .map(|e| (*e, folder_of(&e.projects)))
-        .filter(|(_, f)| events::resolve(&opts, &ov, f.as_deref(), "overview"))
-        .collect();
+    let unread: Vec<(&Event, Option<String>)> = list.iter().filter(|e| e.unread).map(|e| (e, folder_of(&e.projects))).collect();
+    let shown: Vec<&(&Event, Option<String>)> = unread.iter().filter(|(_, f)| events::resolve(&Value::Null, &ov, f.as_deref(), "overview")).collect();
+    for tab in host::project_tabs().unwrap_or_default() {
+        let n = unread.iter().filter(|(_, f)| f.as_deref() == Some(tab.dir.as_str())).count();
+        host::set_project_badge("tasks", &tab.dir, (n > 0).then(|| n.to_string()).as_deref());
+    }
     if shown.is_empty() {
         waited(host::set_waiting(PAGE, 0, None, None));
         host::set_badge(PAGE, (!unread.is_empty()).then(|| unread.len().to_string()).as_deref());

@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 0.2.0 · 2026-12-08
+
+- La vue d’ensemble et les notifications système se règlent désormais pour toute l’extension dans Paramètres › Extensions › Asana › « Où elle s’affiche »
+- Les options « Afficher dans la vue d’ensemble » et « Notification système » de l’extension disparaissent : si vous en aviez désactivé une, désactivez-la à nouveau dans « Où elle s’affiche »
+- « Afficher dans la vue d’ensemble » et « Notification système » restent des surcharges de chaque projet lié, pour écarter un seul projet ; vos surcharges existantes sont gardées
+- Le bouton Asana d’un projet compte les notifications non lues des tâches de ce projet
+- Nécessite Squadron 0.84.0 ou plus récent
+
 ## 0.1.0 · 2026-12-07
 
 - Première version : les tâches de vos projets Asana à côté de vos agents, par section, en liste ou en tableau, en lecture seule

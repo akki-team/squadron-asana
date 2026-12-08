@@ -10,6 +10,7 @@ const T = fr
       same: 'Comme les options générales',
       changed: (n) => `${n} surcharge${n > 1 ? 's' : ''}`,
       general: (on) => `${on ? 'Activé' : 'Désactivé'} · général`,
+      squadron: 'Selon Squadron',
       on: 'Activé',
       off: 'Désactivé',
       noProject: 'Aucun projet Squadron.',
@@ -39,6 +40,7 @@ const T = fr
       same: 'Same as general',
       changed: (n) => `${n} override${n > 1 ? 's' : ''}`,
       general: (on) => `${on ? 'On' : 'Off'} · general`,
+      squadron: 'As set in Squadron',
       on: 'On',
       off: 'Off',
       noProject: 'No Squadron project.',
@@ -77,7 +79,8 @@ function h(tag, props = {}, ...children) {
   return el
 }
 
-const general = (id) => (typeof state.options[id] === 'boolean' ? state.options[id] : DEFAULTS[id])
+const SQUADRON = ['overview', 'notify']
+const general = (id) => (!SQUADRON.includes(id) && typeof state.options[id] === 'boolean' ? state.options[id] : DEFAULTS[id])
 
 function setOverride(p, id, value) {
   if (value === null) delete p.overrides[id]
@@ -94,7 +97,7 @@ function row(p, id) {
     { class: `ovr${set ? ' set' : ''}` },
     h('span', { class: 'lbl' }, T.labels[id]),
     h('span', { class: 'cell' }, h('input', { type: 'checkbox', class: 'chk', checked: set, title: T.overrideHint, 'aria-label': `${T.override} · ${T.labels[id]}`, onchange: (e) => setOverride(p, id, e.target.checked ? general(id) : null) })),
-    h('span', { class: 'val' }, h('input', { type: 'checkbox', class: 'sw', role: 'switch', checked: on, 'aria-label': T.labels[id], onchange: (e) => setOverride(p, id, e.target.checked) }), h('small', {}, set ? (on ? T.on : T.off) : T.general(on))),
+    h('span', { class: 'val' }, h('input', { type: 'checkbox', class: 'sw', role: 'switch', checked: on, 'aria-label': T.labels[id], onchange: (e) => setOverride(p, id, e.target.checked) }), h('small', {}, set ? (on ? T.on : T.off) : SQUADRON.includes(id) ? T.squadron : T.general(on))),
   )
 }
 
