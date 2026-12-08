@@ -30,7 +30,6 @@ const T = fr
       noMatch: 'Aucune tâche ne correspond.',
       refresh: 'Recharger',
       settings: 'Choisir les projets Asana',
-      hideAsana: 'Masquer Asana pour ce projet',
       back: 'Retour aux tâches',
       list: 'Liste',
       board: 'Tableau',
@@ -167,7 +166,6 @@ const T = fr
       noMatch: 'No task matches.',
       refresh: 'Reload',
       settings: 'Choose the Asana projects',
-      hideAsana: 'Hide Asana for this project',
       back: 'Back to the tasks',
       list: 'List',
       board: 'Board',
@@ -633,7 +631,6 @@ squadron.on((msg) => {
       state.mentions = { ...state.mentions, ...msg.mentions }
       break
     case 'sources':
-    case 'hidden':
       return
     case 'links':
       state.links = msg.projects || []
@@ -830,7 +827,7 @@ function welcome() {
     h(
       'div',
       { class: 'body' },
-      h('div', { class: 'calm' }, h('span', { class: 'mark done' }, logo()), h('p', { class: 'big' }, T.notLinked(name)), h('p', { class: 'sub' }, T.notLinkedHint), h('button', { class: 'primary go', onclick: openSetup }, T.settings), h('button', { class: 'see quiet', onclick: hide }, T.hideAsana), state.error && h('p', { class: 'bad' }, state.error)),
+      h('div', { class: 'calm' }, h('span', { class: 'mark done' }, logo()), h('p', { class: 'big' }, T.notLinked(name)), h('p', { class: 'sub' }, T.notLinkedHint), h('button', { class: 'primary go', onclick: openSetup }, T.settings), state.error && h('p', { class: 'bad' }, state.error)),
     ),
   ]
 }
@@ -1079,11 +1076,6 @@ function openSend(e, t) {
   state.agentQuery = ''
   if (state.menu) send('peers', { account: t.account, key: t.key })
   floating()
-}
-
-function hide() {
-  state.error = ''
-  send('hide')
 }
 
 function place(menu, anchor) {
@@ -1746,7 +1738,6 @@ function setupView() {
     h(
       'div',
       { class: 'foot' },
-      h('button', { class: 'hide', onclick: hide }, T.hideAsana),
       h('button', { onclick: () => ((state.view = state.sources.length ? 'sprint' : 'welcome'), render()) }, T.cancel),
       h('button', { class: 'primary', disabled: !state.chosen.length, onclick: () => send('sources', { sources: state.chosen }) }, T.save),
     ),

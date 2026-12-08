@@ -2148,27 +2148,6 @@ input.sw:checked::after {
   content: none;
 }
 
-.calm .see.quiet {
-  margin-top: 2px;
-  color: var(--text-dim);
-}
-
-.calm .see.quiet:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.foot .hide {
-  margin-right: auto;
-  background: none;
-  color: var(--text-muted);
-}
-
-.foot .hide:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
 .check {
   flex: none;
   display: inline-grid;

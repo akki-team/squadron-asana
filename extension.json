@@ -1,6 +1,6 @@
 {
   "id": "asana",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "api": 1,
   "squadron": ">=0.84.0",
   "name": { "en": "Asana", "fr": "Asana" },
@@ -48,6 +48,7 @@
         "label": { "en": "Asana", "fr": "Asana" },
         "hint": { "en": "The tasks of this project in Asana", "fr": "Les tâches de ce projet dans Asana" },
         "icon": "logo",
+        "projects": "opt-in",
         "action": { "panel.open": "main" }
       },
       {

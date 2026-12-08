@@ -30,9 +30,9 @@ Squadron reads your Asana inbox every 2 minutes, in every workspace of every acc
 
 Settings › Extensions › Asana › **Where it shows** switches each of these places for the whole extension.
 
-A project that does not use Asana can drop the button: **Hide Asana for this project** at the bottom of the panel's Asana projects page (⚙), or on its welcome screen.
+The Asana button shows only in the projects linked to an Asana project: link one in Settings › Extensions › Asana, and remove its last Asana project to take the button away.
 
-In Settings › Extensions › Asana, the options choose what to follow and how often to check. Under them, each linked Squadron project can override any option, and leave itself out of the Overview or of system notifications, each account can be left out, and **Asana hidden in** lists the projects without the button, each with **Show**.
+In Settings › Extensions › Asana, the options choose what to follow and how often to check. Under them, each linked Squadron project can override any option, and leave itself out of the Overview or of system notifications, each account can be left out, and **Asana hidden in** lists the linked projects where you hid the button, each with **Show**.
 
 Agents get four tools:
 
@@ -47,7 +47,7 @@ Agents get four tools:
 - `git`, with any arguments: reads the last commits to suggest the Asana projects they link to;
 - HTTPS requests to `app.asana.com`, Asana's API;
 - HTTPS requests to `asana-user-private-us-east-1.s3.amazonaws.com`, where Asana keeps the files of attachments, and `asanausercontent.com`, where it keeps people's photos, shown next to comments, the assignee and the collaborators;
-- `agents: read` and `agents: activity`: the open agents of the project for **Send to this agent ▾**, the state, the branch and the archive of the agents launched from a task for the **Agent ▾** menu, and hides or shows the Asana button of one project;
+- `agents: read` and `agents: activity`: the open agents of the project for **Send to this agent ▾**, the state, the branch and the archive of the agents launched from a task for the **Agent ▾** menu, and names the projects that show the Asana button;
 - `agents: show`: brings the agent you pick in those menus on screen.
 
 The token stays in the system keyring. Squadron adds it to the requests to `app.asana.com` only, and the extension never reads it.
