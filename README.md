@@ -30,9 +30,9 @@ Squadron reads your Asana inbox every 2 minutes, in every workspace of every acc
 
 Settings › Extensions › Asana › **Where it shows** switches each of these places for the whole extension.
 
-The Asana button shows only in the projects linked to an Asana project: link one in Settings › Extensions › Asana, and remove its last Asana project to take the button away.
+The Asana button shows only in the projects linked to an Asana project. In Settings › Extensions › Asana, **Projects with Asana** lists them, each with its Asana projects to remove and a field to add more, projects named in its commits first; **Without Asana** folds the others, each with **Add Asana**. The search finds Asana projects too, to show one in several Squadron projects or a whole folder at once. Removing a project's last Asana project takes its button away.
 
-In Settings › Extensions › Asana, the options choose what to follow and how often to check. Under them, each linked Squadron project can override any option, and leave itself out of the Overview or of system notifications, each account can be left out, and **Asana hidden in** lists the linked projects where you hid the button, each with **Show**.
+In Settings › Extensions › Asana, the options choose what to follow and how often to check. Under them, each linked Squadron project can override any option, and leave itself out of the Overview or of system notifications, each account can be left out, and a linked project where you hid the button says so, with **Show**.
 
 Agents get four tools:
 
