@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 0.4.0 · 2026-12-08
+
+- La partie projets de la page de réglages fonctionne comme celle de Jira : Projets avec Asana, Sans Asana replié, projets Asana ajoutés et retirés sur place, et une recherche qui trouve aussi les projets Asana pour en afficher un dans plusieurs projets Squadron ou tout un dossier
+- La page de réglages indique dans combien de projets le bouton Asana s’affiche
+
 ## 0.3.0 · 2026-12-08
 
 - Le bouton Asana n’apparaît que dans les projets liés à un projet Asana, nouveaux projets compris, sans rien masquer à la main

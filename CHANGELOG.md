@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 · 2026-12-08
+
+- The projects part of the settings page works like Jira's: Projects with Asana, Without Asana folded, Asana projects added and removed in place, and a search that also finds Asana projects to show one in several Squadron projects or a whole folder
+- The settings page tells in how many projects the Asana button shows
+
 ## 0.3.0 · 2026-12-08
 
 - The Asana button shows only in the projects linked to an Asana project, new projects included, with nothing to hide by hand

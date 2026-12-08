@@ -670,9 +670,12 @@ fn settings_answer(message: &Value) -> Value {
                 return json!({ "type": "error", "for": "sources", "message": e });
             }
         }
+        "mentions" => return json!({ "type": "mentions", "folder": message["folder"], "mentions": mentions(&text(&message["folder"])) }),
         "show" => {
-            if let Err(e) = host::set_project_item_hidden("tasks", &text(&message["folder"]), false) {
-                return json!({ "type": "error", "for": "show", "message": e });
+            for f in message["folders"].as_array().into_iter().flatten().map(text) {
+                if let Err(e) = host::set_project_item_hidden("tasks", &f, false) {
+                    return json!({ "type": "error", "for": "show", "message": e });
+                }
             }
         }
         "override" => inbox::set_override(&text(&message["folder"]), &text(&message["option"]), message["value"].as_bool()),
@@ -683,9 +686,7 @@ fn settings_answer(message: &Value) -> Value {
         _ => {}
     }
     inbox::publish();
-    let mut out = inbox::settings();
-    out["accounts"] = json!(accounts_view());
-    out
+    inbox::settings()
 }
 
 fn tick() {
